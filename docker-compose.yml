@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: onboarding-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: onboarding
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d onboarding"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
